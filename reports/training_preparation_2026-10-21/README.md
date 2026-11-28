@@ -306,21 +306,30 @@ We then fine-tuned Qwen3.5 **base** checkpoints on the **10,000 protein trajecto
 <details>
 <summary><h3>Mid-training mixing</h3></summary>
 
-**400M mix comparison before post-training**
+Both tables use the same 1,674 LiveProteinBench questions. Before supervised fine-tuning on QA (SFT), we normalize the model’s probabilities across A–D, add up the probability it assigns to accepted choices, and average across questions.
 
-All five Qwen3.5-4B-Base runs used 400M rewritten tokens. The equal mix used 100M tokens per source. Each heavy mix used 280M from the named source and 40M from each of the other three.
+**400M mixes**
 
-We scored the next answer letter on the same 1,674 LiveProteinBench questions before QA fine-tuning. For each question, we normalized the probabilities across A–D and added up the probability of the accepted choices. The mean averages that number across questions. Correct top choice counts how often the highest-probability letter was correct.
+The equal mix used 100M tokens per source. Each source-heavy mix used 280M from the named source and 40M from each of the other three.
 
-| 400M training mix | Mean probability on correct answers | Correct top choice |
+| 400M training mix | Mean correct-answer probability before SFT | Best generated accuracy after SFT |
 |---|---:|---:|
-| Equal mix | 30.13% | **34.89%** |
-| Swiss-Prot-heavy | **30.39%** | 34.35% |
-| FineWeb-Edu-heavy | 30.14% | 33.33% |
-| PMC-heavy | 28.96% | 31.24% |
-| BioCollection-heavy | 29.20% | 30.76% |
+| Equal | 30.13% | |
+| Swiss-Prot-heavy | **30.39%** | |
+| FineWeb-Edu-heavy | 30.14% | |
+| PMC-heavy | 28.96% | |
+| BioCollection-heavy | 29.20% | |
 
-The equal mix picked the most correct answers. Swiss-Prot-heavy assigned the most probability to correct choices.
+**943M mixes**
+
+The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocations each used 94M Swiss-Prot tokens, 679M from the named source, and 85M from each of the other two sources, rounded to the nearest million.
+
+| 943M training mix | Mean correct-answer probability before SFT | Best generated accuracy after SFT |
+|---|---:|---:|
+| Near-even reference | 29.49% | 36.20% |
+| BioCollection-heavy | 29.58% | |
+| PMC-heavy | **31.01%** | |
+| FineWeb-Edu-heavy | | |
 
 <details>
 <summary>Earlier 200-question answer-text scoring</summary>
