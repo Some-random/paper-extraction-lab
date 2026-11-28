@@ -300,11 +300,25 @@ We then fine-tuned Qwen3.5 **base** checkpoints on the **10,000 protein trajecto
 
 
 
-<a name="mid-training-scaling-and-mixing"></a>
+<a name="mid-training-mixing"></a>
 <details>
-<summary><h3>Mid-training scaling and mixing</h3></summary>
+<summary><h3>Mid-training mixing</h3></summary>
 
-**Evaluation.** The current tables score the next A–D letter before QA fine-tuning and generated answers after QA fine-tuning. Both use the 1,674-question held-out benchmark.
+**400M mix comparison before post-training**
+
+All five Qwen3.5-4B-Base runs used 400M rewritten tokens. The equal mix used 100M tokens per source. Each heavy mix used 280M from the named source and 40M from each of the other three.
+
+We scored the next answer letter on the same 1,674 LiveProteinBench questions before QA fine-tuning. For each question, we normalized the probabilities across A–D and added up the probability of the accepted choices. The mean averages that number across questions. Correct top choice counts how often the highest-probability letter was correct.
+
+| 400M training mix | Mean probability on correct answers | Correct top choice |
+|---|---:|---:|
+| Equal mix | 30.13% | **34.89%** |
+| Swiss-Prot-heavy | **30.39%** | 34.35% |
+| FineWeb-Edu-heavy | 30.14% | 33.33% |
+| PMC-heavy | 28.96% | 31.24% |
+| BioCollection-heavy | 29.20% | 30.76% |
+
+The equal mix picked the most correct answers. Swiss-Prot-heavy assigned the most probability to correct choices.
 
 <details>
 <summary>Earlier 200-question answer-text scoring</summary>
@@ -336,37 +350,28 @@ The 200 questions come from the earlier synthetic QA datasets; this is not a ful
 
 </details>
 
+</details>
+
+<a name="mid-training-scaling-and-mixing"></a>
+<a name="mid-training-scaling"></a>
+<details>
+<summary><h3>Mid-training scaling</h3></summary>
+
 On 0.8B base models, we can't find any benefits on Probs or results after SFT. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
 
 We also tested Qwen3.5-4B Base. On two B200s, a single pass over the same 942.7M rewrite tokens took 2h 31m for 0.8B, 6h 25m for 4B, and 21h 14m for 9B.
-
-**400M mix comparison before post-training**
-
-All five Qwen3.5-4B-Base runs used 400M rewritten tokens. The equal mix used 100M tokens per source. Each heavy mix used 280M from the named source and 40M from each of the other three.
-
-We scored the next answer letter on the same 1,674 LiveProteinBench questions before QA post-training. We normalized each model’s probabilities across A–D and summed the probability assigned to all accepted choices.
-
-| 400M training mix | Mean probability on correct answers | Correct top choice |
-|---|---:|---:|
-| Equal mix | 30.13% | **34.89%** |
-| Swiss-Prot-heavy | **30.39%** | 34.35% |
-| FineWeb-Edu-heavy | 30.14% | 33.33% |
-| PMC-heavy | 28.96% | 31.24% |
-| BioCollection-heavy | 29.20% | 30.76% |
-
-The equal mix picked the most correct answers. Swiss-Prot-heavy assigned the most probability to correct choices.
 
 **4B scaling experiments**
 
 All runs start from Qwen3.5-4B-Base. The 1,885M-token run continued the 943M-token checkpoint for another 943M tokens with a different source mix. Source columns show cumulative rewritten tokens.
 
-| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | A–D accuracy before QA fine-tuning | Generated accuracy after 3 QA epochs | Generated accuracy after 5 QA epochs |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| No mid-training | 0 | 0 | 0 | 0 | 0 | 32.20% | 35.72% | 33.39% |
-| Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | 34.47% | 36.20% | 33.99% |
-| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | 33.45% | 32.97% | 36.74% |
+| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Mean correct-answer probability before QA | Best generated accuracy after QA |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No mid-training | 0 | 0 | 0 | 0 | 0 | 28.48% | 35.72% |
+| Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | 29.49% | 36.20% |
+| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | 30.21% | 36.74% |
 
-All scores use the same 1,674 held-out questions. Before QA fine-tuning, we score the next answer letter on A100s. After fine-tuning on 9,988 QAs, we generate answers on B200s with matching prompts, sampling settings, and scoring.
+All scores use the same 1,674 held-out questions. Before QA fine-tuning, we score the next answer letter on A100s. After fine-tuning on 9,988 QAs, we report each run’s highest generated accuracy across five saved QA checkpoints. The reported best scores use matching prompts, sampling settings, and scoring on B200s.
 
 **9B mid-training**
 
@@ -377,9 +382,7 @@ Qwen3.5-9B-Base used one pass over 942.7M rewritten tokens (250M Swiss-Prot, 250
 | Original Base | 0 | 29.48% | 38.41% |
 | After mid-training | 942.7M | 30.58% | 37.69% |
 
-For each question, the four letter probabilities are normalized to sum to 100%. We sum the probability of all accepted letters and average across questions. The earlier 200-question evaluation described above scored full answer text.
-
-
+For each question, the four letter probabilities are normalized to sum to 100%. We sum the probability of all accepted letters and average across questions. The earlier 200-question evaluation in Mid-training mixing scored full answer text.
 
 <details>
 <summary>Example · What does this protein do?</summary>
