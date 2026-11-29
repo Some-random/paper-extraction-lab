@@ -329,7 +329,7 @@ The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocation
 | Near-even reference | −1.056 | 29.49% | 36.20% |
 | BioCollection-heavy | −1.087 | 29.58% |  |
 | PMC-heavy | −0.939 | **31.01%** |  |
-| FineWeb-Edu-heavy |  |  |  |
+| FineWeb-Edu-heavy | −1.091 |  |  |
 
 The earlier 0.8B evaluations showed no gain in letter scoring or generated accuracy after QA fine-tuning. The answer-text score was **−1.363** for the 0.8B base model and **−1.281** after 942.7M tokens of mid-training. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
 
