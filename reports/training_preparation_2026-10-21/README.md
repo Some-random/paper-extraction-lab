@@ -317,7 +317,7 @@ The equal mix used 100M tokens per source. Each source-heavy mix used 280M from 
 | Equal | −1.122 | 30.13% | 35.07% (epoch 5) |
 | Swiss-Prot-heavy | −1.152 | **30.39%** | 33.45% (epoch 5) |
 | FineWeb-Edu-heavy | −1.186 | 30.14% | 34.89% (epoch 4) |
-| PMC-heavy | −1.075 | 28.96% |  |
+| PMC-heavy | **−1.075** | 28.96% |  |
 | BioCollection-heavy | −1.097 | 29.20% | 35.07% (epoch 5) |
 
 **943M mixes**
@@ -328,7 +328,7 @@ The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocation
 | --- | ---: | ---: | ---: |
 | Near-even reference | −1.056 | 29.49% | 36.20% |
 | BioCollection-heavy | −1.087 | 29.58% |  |
-| PMC-heavy | −0.939 | **31.01%** |  |
+| PMC-heavy | **−0.939** | **31.01%** |  |
 | FineWeb-Edu-heavy | −1.091 |  |  |
 
 The earlier 0.8B evaluations showed no gain in letter scoring or generated accuracy after QA fine-tuning. The answer-text score was **−1.363** for the 0.8B base model and **−1.281** after 942.7M tokens of mid-training. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
@@ -381,7 +381,7 @@ All runs start from Qwen3.5-4B-Base. Both 1,885M-token runs continued the 943M-t
 | No mid-training | 0 | 0 | 0 | 0 | 0 | −1.301 | 28.48% | 35.72% |
 | Equal mix | 400M | 100M | 100M | 100M | 100M | −1.122 | 30.13% | 35.07% (epoch 5) |
 | Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | −1.056 | 29.49% | 36.20% |
-| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | −1.031 | 30.21% | 36.74% |
+| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | **−1.031** | 30.21% | 36.74% |
 | Swiss-Prot replay | 1,885M | 627.09M | 344.27M | 468.24M | 445.84M | −1.086 | **30.29%** | **34.65%** |
 
 All scores use the same 1,674 held-out questions. The answer-text runs use the same prompt and scorer on A100s or B200s. After fine-tuning on 9,988 QAs, we report the highest generated accuracy among each run’s B200 evaluations, which use matching prompts, sampling settings, and scoring.
@@ -392,7 +392,7 @@ Qwen3.5-9B-Base used one pass over 942.7M rewritten tokens (250M Swiss-Prot, 250
 
 | 9B checkpoint | Mid-training tokens | Correct-answer text log probability per token | Mean correct-letter probability | A–D accuracy |
 | --- | ---: | ---: | ---: | ---: |
-| Original Base | 0 | −1.523 | 29.48% | 38.41% |
+| Original Base | 0 | **−1.523** | 29.48% | 38.41% |
 | After mid-training | 942.7M | −1.549 | 30.58% | 37.69% |
 
 For each question, the four letter probabilities are normalized to sum to 100%. We sum the probability of all accepted letters and average across questions. The earlier 200-question evaluation in Mid-training mixing scored full answer text.
