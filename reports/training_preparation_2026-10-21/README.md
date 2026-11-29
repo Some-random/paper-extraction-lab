@@ -314,11 +314,11 @@ The equal mix used 100M tokens per source. Each source-heavy mix used 280M from 
 
 | 400M training mix | Correct-answer text log probability per token | Mean correct-letter probability | Best generated accuracy after SFT |
 | --- | ---: | ---: | ---: |
-| Equal | −1.122 | 30.13% |  |
-| Swiss-Prot-heavy | −1.152 | **30.39%** |  |
-| FineWeb-Edu-heavy | −1.186 | 30.14% |  |
+| Equal | −1.122 | 30.13% | 35.07% (epoch 5) |
+| Swiss-Prot-heavy | −1.152 | **30.39%** | 33.45% (epoch 5) |
+| FineWeb-Edu-heavy | −1.186 | 30.14% | 34.89% (epoch 4) |
 | PMC-heavy | −1.075 | 28.96% |  |
-| BioCollection-heavy | −1.097 | 29.20% |  |
+| BioCollection-heavy | −1.097 | 29.20% | 35.07% (epoch 5) |
 
 **943M mixes**
 
@@ -379,7 +379,7 @@ All runs start from Qwen3.5-4B-Base. Both 1,885M-token runs continued the 943M-t
 | 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Correct-answer text log probability per token | Mean correct-letter probability | Best B200 generated accuracy after QA |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | No mid-training | 0 | 0 | 0 | 0 | 0 | −1.301 | 28.48% | 35.72% |
-| Equal mix | 400M | 100M | 100M | 100M | 100M | −1.122 | 30.13% |  |
+| Equal mix | 400M | 100M | 100M | 100M | 100M | −1.122 | 30.13% | 35.07% (epoch 5) |
 | Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | −1.056 | 29.49% | 36.20% |
 | Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | −1.031 | 30.21% | 36.74% |
 | Swiss-Prot replay | 1,885M | 627.09M | 344.27M | 468.24M | 445.84M | −1.086 | **30.29%** | **34.65%** |
