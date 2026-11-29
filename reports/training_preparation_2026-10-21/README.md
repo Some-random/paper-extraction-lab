@@ -289,13 +289,13 @@ One hypothesis: Synthetic Mixed Training generated training material from the **
 
 We then fine-tuned Qwen3.5 **base** checkpoints on the **10,000 protein trajectories**, each containing a question, reasoning trace, and answer.
 
-**Verification in progress.** The 0.8B and 9B Instruct fine-tuning results are unverified. The saved comparisons used different evaluation settings.
-
-| Model size | Base + ~10K trajectories | Released Instruct | Instruct + ~10K trajectories |
+| Model size | Base + ~10K QAs | Released Instruct | Instruct + ~10K QAs |
 |---|---:|---:|---:|
-| 0.8B | 25.63% | 21.33% | **Unverified** |
+| 0.8B | 25.63% | 21.33% | **24.73%** |
 | 4B | 35.72% | 32.86% | 34.59% |
-| 9B | 36.08% | 32.92% | **Unverified** |
+| 9B | 36.08% | 32.92% | **35.36%** |
+
+Scores measure generated-answer accuracy on 1,674 held-out questions. Fine-tuned scores are from the third QA epoch. The 0.8B and 9B fine-tuned pairs used matched evaluation prompts and settings. Both accuracy gaps were under one percentage point, and both paired 95% intervals include zero. The released Instruct runs and the older 4B comparison used different evaluation settings.
 
 
 </details>
