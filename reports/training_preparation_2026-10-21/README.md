@@ -331,6 +331,10 @@ The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocation
 | PMC-heavy | **31.01%** | |
 | FineWeb-Edu-heavy | | |
 
+On 0.8B base models, we can't find any benefits on Probs or results after SFT. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
+
+We also tested Qwen3.5-4B Base. On two B200s, a single pass over the same 942.7M rewrite tokens took 2h 31m for 0.8B, 6h 25m for 4B, and 21h 14m for 9B.
+
 <details>
 <summary>Earlier 200-question answer-text scoring</summary>
 
@@ -367,10 +371,6 @@ The 200 questions come from the earlier synthetic QA datasets; this is not a ful
 <a name="mid-training-scaling"></a>
 <details>
 <summary><h3>Mid-training scaling</h3></summary>
-
-On 0.8B base models, we can't find any benefits on Probs or results after SFT. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
-
-We also tested Qwen3.5-4B Base. On two B200s, a single pass over the same 942.7M rewrite tokens took 2h 31m for 0.8B, 6h 25m for 4B, and 21h 14m for 9B.
 
 **4B scaling experiments**
 
