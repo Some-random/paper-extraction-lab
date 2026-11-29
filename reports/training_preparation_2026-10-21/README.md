@@ -306,32 +306,32 @@ We then fine-tuned Qwen3.5 **base** checkpoints on the **10,000 protein trajecto
 <details>
 <summary><h3>Mid-training mixing</h3></summary>
 
-Both tables use the same 1,674 LiveProteinBench questions. Before supervised fine-tuning on QA (SFT), we normalize the model’s probabilities across A–D, add up the probability it assigns to accepted choices, and average across questions.
+Both tables use the same 1,674 LiveProteinBench questions. Before supervised fine-tuning on QA (SFT), we score the accepted answer text directly after `Answer:` and average the log probability per token across questions. Higher is better. The letter score averages the share of A–D probability assigned to accepted choices.
 
 **400M mixes**
 
 The equal mix used 100M tokens per source. Each source-heavy mix used 280M from the named source and 40M from each of the other three.
 
-| 400M training mix | Mean correct-answer probability before SFT | Best generated accuracy after SFT |
-|---|---:|---:|
-| Equal | 30.13% | |
-| Swiss-Prot-heavy | **30.39%** | |
-| FineWeb-Edu-heavy | 30.14% | |
-| PMC-heavy | 28.96% | |
-| BioCollection-heavy | 29.20% | |
+| 400M training mix | Correct-answer text log probability per token | Mean correct-letter probability | Best generated accuracy after SFT |
+| --- | ---: | ---: | ---: |
+| Equal | −1.122 | 30.13% |  |
+| Swiss-Prot-heavy | −1.152 | **30.39%** |  |
+| FineWeb-Edu-heavy | −1.186 | 30.14% |  |
+| PMC-heavy | −1.075 | 28.96% |  |
+| BioCollection-heavy | −1.097 | 29.20% |  |
 
 **943M mixes**
 
 The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocations each used 94M Swiss-Prot tokens, 679M from the named source, and 85M from each of the other two sources, rounded to the nearest million.
 
-| 943M training mix | Mean correct-answer probability before SFT | Best generated accuracy after SFT |
-|---|---:|---:|
-| Near-even reference | 29.49% | 36.20% |
-| BioCollection-heavy | 29.58% | |
-| PMC-heavy | **31.01%** | |
-| FineWeb-Edu-heavy | | |
+| 943M training mix | Correct-answer text log probability per token | Mean correct-letter probability | Best generated accuracy after SFT |
+| --- | ---: | ---: | ---: |
+| Near-even reference | −1.056 | 29.49% | 36.20% |
+| BioCollection-heavy | −1.087 | 29.58% |  |
+| PMC-heavy | −0.939 | **31.01%** |  |
+| FineWeb-Edu-heavy |  |  |  |
 
-On 0.8B base models, we can't find any benefits on Probs or results after SFT. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
+The earlier 0.8B evaluations showed no gain in letter scoring or generated accuracy after QA fine-tuning. The answer-text score was **−1.363** for the 0.8B base model and **−1.281** after 942.7M tokens of mid-training. One hypothesis: smaller models need more data to show benefits from mid-training, and that smaller models might suffer more from forgetting than bigger models.
 
 We also tested Qwen3.5-4B Base. On two B200s, a single pass over the same 942.7M rewrite tokens took 2h 31m for 0.8B, 6h 25m for 4B, and 21h 14m for 9B.
 
@@ -376,23 +376,24 @@ The 200 questions come from the earlier synthetic QA datasets; this is not a ful
 
 All runs start from Qwen3.5-4B-Base. Both 1,885M-token runs continued the 943M-token checkpoint for another 943M tokens. Source columns show cumulative training tokens, including repeated Swiss-Prot tokens in the replay run.
 
-| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Mean correct-answer probability before QA | Best B200 generated accuracy after QA |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| No mid-training | 0 | 0 | 0 | 0 | 0 | 28.48% | 35.72% |
-| Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | 29.49% | 36.20% |
-| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | 30.21% | 36.74% |
-| Swiss-Prot replay | 1,885M | 627.09M | 344.27M | 468.24M | 445.84M | **30.29%** | **34.65%** |
+| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Correct-answer text log probability per token | Mean correct-letter probability | Best B200 generated accuracy after QA |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No mid-training | 0 | 0 | 0 | 0 | 0 | −1.301 | 28.48% | 35.72% |
+| Equal mix | 400M | 100M | 100M | 100M | 100M | −1.122 | 30.13% |  |
+| Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | −1.056 | 29.49% | 36.20% |
+| Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | −1.031 | 30.21% | 36.74% |
+| Swiss-Prot replay | 1,885M | 627.09M | 344.27M | 468.24M | 445.84M | −1.086 | **30.29%** | **34.65%** |
 
-All scores use the same 1,674 held-out questions. Before QA fine-tuning, we average the normalized probability of the accepted answer letters on A100s. After fine-tuning on 9,988 QAs, we report the highest generated accuracy among each run’s B200 evaluations, which use matching prompts, sampling settings, and scoring.
+All scores use the same 1,674 held-out questions. The answer-text runs use the same prompt and scorer on A100s or B200s. After fine-tuning on 9,988 QAs, we report the highest generated accuracy among each run’s B200 evaluations, which use matching prompts, sampling settings, and scoring.
 
 **9B mid-training**
 
-Qwen3.5-9B-Base used one pass over 942.7M rewritten tokens (250M Swiss-Prot, 250M BioCollection, 232.56M PMC, and 210.16M FineWeb-Edu). Both checkpoints were scored on the same 1,674 held-out questions on one A100.
+Qwen3.5-9B-Base used one pass over 942.7M rewritten tokens (250M Swiss-Prot, 250M BioCollection, 232.56M PMC, and 210.16M FineWeb-Edu). The A–D scores were measured on one A100 using the same 1,674 questions as the answer-text evaluation.
 
-| 9B checkpoint | Mid-training tokens | Mean probability of the correct A–D choice | A–D accuracy |
-|---|---:|---:|---:|
-| Original Base | 0 | 29.48% | 38.41% |
-| After mid-training | 942.7M | 30.58% | 37.69% |
+| 9B checkpoint | Mid-training tokens | Correct-answer text log probability per token | Mean correct-letter probability | A–D accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Original Base | 0 | −1.523 | 29.48% | 38.41% |
+| After mid-training | 942.7M | −1.549 | 30.58% | 37.69% |
 
 For each question, the four letter probabilities are normalized to sum to 100%. We sum the probability of all accepted letters and average across questions. The earlier 200-question evaluation in Mid-training mixing scored full answer text.
 
