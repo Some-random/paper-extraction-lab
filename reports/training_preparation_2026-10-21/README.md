@@ -317,7 +317,7 @@ The equal mix used 100M tokens per source. Each source-heavy mix used 280M from 
 | Equal | −1.122 | 30.13% | 35.07% (epoch 5) |
 | Swiss-Prot-heavy | −1.152 | **30.39%** | 33.45% (epoch 5) |
 | FineWeb-Edu-heavy | −1.186 | 30.14% | 34.89% (epoch 4) |
-| PMC-heavy | **−1.075** | 28.96% |  |
+| PMC-heavy | **−1.075** | 28.96% | 34.23% (epoch 2) |
 | BioCollection-heavy | −1.097 | 29.20% | 35.07% (epoch 5) |
 
 **943M mixes**
