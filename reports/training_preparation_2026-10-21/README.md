@@ -374,15 +374,16 @@ The 200 questions come from the earlier synthetic QA datasets; this is not a ful
 
 **4B scaling experiments**
 
-All runs start from Qwen3.5-4B-Base. The 1,885M-token run continued the 943M-token checkpoint for another 943M tokens with a different source mix. Source columns show cumulative rewritten tokens.
+All runs start from Qwen3.5-4B-Base. Both 1,885M-token runs continued the 943M-token checkpoint for another 943M tokens. Source columns show cumulative training tokens, including repeated Swiss-Prot tokens in the replay run.
 
-| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Mean correct-answer probability before QA | Best generated accuracy after QA |
+| 4B checkpoint | Total | Swiss-Prot | BioCollection | PMC | FineWeb-Edu | Mean correct-answer probability before QA | Best B200 generated accuracy after QA |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | No mid-training | 0 | 0 | 0 | 0 | 0 | 28.48% | 35.72% |
 | Near-even mix | 943M | 250M | 250M | 232.56M | 210.16M | 29.49% | 36.20% |
 | Continued mid-training | 1,885M | 300M | 500M | 570.18M | 515.27M | 30.21% | 36.74% |
+| Swiss-Prot replay | 1,885M | 627.09M | 344.27M | 468.24M | 445.84M | **30.29%** | **34.65%** |
 
-All scores use the same 1,674 held-out questions. Before QA fine-tuning, we score the next answer letter on A100s. After fine-tuning on 9,988 QAs, we report each run’s highest generated accuracy across five saved QA checkpoints. The reported best scores use matching prompts, sampling settings, and scoring on B200s.
+All scores use the same 1,674 held-out questions. Before QA fine-tuning, we average the normalized probability of the accepted answer letters on A100s. After fine-tuning on 9,988 QAs, we report the highest generated accuracy among each run’s B200 evaluations, which use matching prompts, sampling settings, and scoring.
 
 **9B mid-training**
 
