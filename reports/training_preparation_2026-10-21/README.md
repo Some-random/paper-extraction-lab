@@ -327,7 +327,7 @@ The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocation
 | 943M training mix | Correct-answer text log probability per token | Mean correct-letter probability | Best generated accuracy after SFT |
 | --- | ---: | ---: | ---: |
 | Near-even reference | −1.056 | 29.49% | 36.20% |
-| BioCollection-heavy | −1.087 | 29.58% |  |
+| BioCollection-heavy | −1.087 | 29.58% | 33.99% (epoch 3) |
 | PMC-heavy | **−0.939** | **31.01%** |  |
 | FineWeb-Edu-heavy | −1.091 |  |  |
 
