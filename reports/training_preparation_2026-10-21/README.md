@@ -322,11 +322,12 @@ The equal mix used 100M tokens per source. Each source-heavy mix used 280M from 
 
 **943M mixes**
 
-The near-even reference used 250M Swiss-Prot tokens. The source-heavy allocations each used 94M Swiss-Prot tokens, 679M from the named source, and 85M from each of the other two sources, rounded to the nearest million.
+The near-even reference used 250M Swiss-Prot tokens. The BioCollection-, PMC-, and FineWeb-Edu-heavy mixes each used 94M Swiss-Prot tokens, 679M from the named source, and 85M from each of the other two sources, rounded to the nearest million. The Swiss-Prot-heavy mix used 679M Swiss-Prot token exposures and about 88M tokens from each other source. The Swiss-Prot count includes 378.76M repeated exposures from the 300M-token Swiss-Prot training pack.
 
 | 943M training mix | Correct-answer text log probability per token | Mean correct-letter probability | Best generated accuracy after SFT |
 | --- | ---: | ---: | ---: |
 | Near-even reference | −1.056 | 29.49% | 36.20% |
+| Swiss-Prot-heavy | −1.016 | 29.99% | 35.30% (epoch 5) |
 | BioCollection-heavy | −1.087 | 29.58% | 33.99% (epoch 3) |
 | PMC-heavy | **−0.939** | **31.01%** | 34.05% (epoch 3) |
 | FineWeb-Edu-heavy | −1.091 | 32.30% | 35.42% (epoch 4) |
